@@ -389,6 +389,13 @@ Write-Host "Installing WatchGuard Mobile VPN with SSL client"
     if($?) { Write-Host "Installed WatchGuard Mobile VPN with SSL client" }
     $ResultText.text = "`r`n" + "Finished Installing WatchGuard Mobile VPN with SSL client" + "`r`n" + "`r`n" + "Ready for Next Task"
 
+# Procore Drive
+Write-Host "Installing Procore Drive"
+    $ResultText.text = "`r`n" +"`r`n" + "Installing Procore Drive... Please Wait" 
+    winget install -e --accept-source-agreements --accept-package-agreements --id procore.procoredrive | Out-Host
+    if($?) { Write-Host "Installed Procore Drive" }
+    $ResultText.text = "`r`n" + "Finished Installing Procore Drive" + "`r`n" + "`r`n" + "Ready for Next Task"
+
 # -----------------------------------------------------------------------------------------------------
 # WINGET MANIFEST TEMPLATE - COPY BELOW TO USE
 # APP NAME
