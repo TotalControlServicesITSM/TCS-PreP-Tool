@@ -236,36 +236,25 @@ Write-Host "Enabling Remote Desktop Services"
     Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server'-name "fDenyTSConnections" -Value 0
     Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
-# -----------------------------------------------------------------------------------------------------
-# Setup default wireless connection (doesnt work if AP isnt already associated, needs revisiting)  
-#Write-Host "Setting up Wireless access"
-#    netsh wlan add profile filename="./tcsnetsh.xml"
-#    netsh wlan connect name=TCS_WIRELESS
-# -----------------------------------------------------------------------------------------------------
-# Set default homepage within Microsoft Edge to TCS HUB (commented out, as not yet tested!)
-#Write-Host "Setting default homepage in Microsoft Edge"
-#    $HomePageUrl = "https://totalcontroluk.sharepoint.com/sites/TCSHRPortal/SitePages/human-resource-home.aspx"
-#    $EdgePolicyPath = "HKCU:\Software\Policies\Microsoft\Edge"
-#    $StartupUrlsPath = "HKCU:\Software\Policies\Microsoft\Edge\RestoreOnStartupURLs"
-# Ensure the base Edge policy key exists
-#    if (-not (Test-Path $EdgePolicyPath)) {
-#    New-Item -Path $EdgePolicyPath -Force | Out-Null
-#    }
-# Set Edge to open a specific list of URLs on startup (Value 4)
-#    New-ItemProperty -Path $EdgePolicyPath -Name "RestoreOnStartup" -Value 4 -PropertyType DWORD -Force | Out-Null
-# Ensure the RestoreOnStartupURLs key exists
-#    if (-not (Test-Path $StartupUrlsPath)) {
-#    New-Item -Path $StartupUrlsPath -Force | Out-Null
-#    }
-# Set the primary homepage URL
-#    New-ItemProperty -Path $StartupUrlsPath -Name "1" -Value $HomePageUrl -PropertyType String -Force | Out-Null
-# ----------------------------------------------------------------------------------------------------- 
+# Set default homepage within Microsoft Edge to TCS HUB
+Write-Host "Setting default homepage in Microsoft Edge"
+    $HomePageUrl = "https://totalcontroluk.sharepoint.com/sites/TCSHRPortal/SitePages/human-resource-home.aspx"
+    $EdgePolicyPath = "HKCU:\Software\Policies\Microsoft\Edge"
+    $StartupUrlsPath = "HKCU:\Software\Policies\Microsoft\Edge\RestoreOnStartupURLs"
+    if (-not (Test-Path $EdgePolicyPath)) {
+    New-Item -Path $EdgePolicyPath -Force | Out-Null
+    }
+    New-ItemProperty -Path $EdgePolicyPath -Name "RestoreOnStartup" -Value 4 -PropertyType DWORD -Force | Out-Null
+    if (-not (Test-Path $StartupUrlsPath)) {
+    New-Item -Path $StartupUrlsPath -Force | Out-Null
+    }
+    New-ItemProperty -Path $StartupUrlsPath -Name "1" -Value $HomePageUrl -PropertyType String -Force | Out-Null
+Write-Host "The homepage has been set as: $HomePageUrl"
 
 # Remove default Windows Bloatware Pre-installed Apps 
 Write-Host "Removing Bloatware..."
     $ResultText.text = "Removing Bloatware..."
 $Bloatware = @(
-# Add sponsored/featured apps to remove in the "*AppName*" format
     "*EclipseManager*"
     "*ActiproSoftwareLLC*"
     "*AdobeSystemsIncorporated.AdobePhotoshopExpress*"
